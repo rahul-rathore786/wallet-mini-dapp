@@ -13,25 +13,28 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // IMP END - Setup Wagmi Provider
 
 import App from "./pages/App";
+import { MiniKitProvider } from "@worldcoin/minikit-js/minikit-provider";
 
 // IMP START - Setup Wagmi Provider
 const queryClient = new QueryClient();
 // IMP END - Setup Wagmi Provider
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <BrowserRouter>
-    {/* // IMP START - Setup Web3Auth Provider */}
-    <Web3AuthProvider config={web3AuthContextConfig}>
-      {/* // IMP END - Setup Web3Auth Provider */}
-      {/* // IMP START - Setup Wagmi Provider */}
-      <QueryClientProvider client={queryClient}>
-        <WagmiProvider>
-          <App />
-        </WagmiProvider>
-      </QueryClientProvider>
-      {/* // IMP END - Setup Wagmi Provider */}
+  <MiniKitProvider>
+    <BrowserRouter>
       {/* // IMP START - Setup Web3Auth Provider */}
-    </Web3AuthProvider>
-    {/* // IMP END - Setup Web3Auth Provider */}
-  </BrowserRouter>
+      <Web3AuthProvider config={web3AuthContextConfig}>
+        {/* // IMP END - Setup Web3Auth Provider */}
+        {/* // IMP START - Setup Wagmi Provider */}
+        <QueryClientProvider client={queryClient}>
+          <WagmiProvider>
+            <App />
+          </WagmiProvider>
+        </QueryClientProvider>
+        {/* // IMP END - Setup Wagmi Provider */}
+        {/* // IMP START - Setup Web3Auth Provider */}
+      </Web3AuthProvider>
+      {/* // IMP END - Setup Web3Auth Provider */}
+    </BrowserRouter>
+  </MiniKitProvider>
 );
